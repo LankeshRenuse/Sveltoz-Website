@@ -1,5 +1,5 @@
 "use client";
-
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -295,11 +295,14 @@ export default function Navbar() {
               exit="exit"
               className="fixed top-0 right-0 h-full w-[220px] bg-[#020404]/90 backdrop-blur-2xl text-[#EFFFFA] z-50 shadow-[-10px_0_30px_rgba(34,197,94,0.1)] border-l border-[#22c55e]/20 flex flex-col"
             >
-              <div className="text-center pt-14 pb-4">
-                <p className="text-[#22c55e] text-xl font-bold tracking-[6px] uppercase">
-                  NAVIGATION
-                </p>
-              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                className="absolute top-4 right-4 z-10 p-2 text-[#22c55e] hover:text-white transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
 
               <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute top-20 right-[-80px] w-52 h-52 bg-[#22c55e]/15 blur-[90px] rounded-full" />
