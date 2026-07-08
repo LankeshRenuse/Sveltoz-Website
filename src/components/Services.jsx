@@ -212,7 +212,7 @@ const CardItem = ({ text }) => (
     </span>
     
     {/* Text container: w-full and block are key for justify to work */}
-    <span className="text-sm leading-relaxed text-gray-400 group-hover:text-gray-200 transition-colors duration-300 text-justify w-full block">
+    <span className="text-sm leading-relaxed text-gray-400 group-hover:text-gray-200 transition-colors duration-300  w-full block">
       {text}
     </span>
   </div>
