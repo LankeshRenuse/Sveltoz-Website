@@ -81,11 +81,11 @@ export default function Mission() {
             MISSION
           </motion.h2>
 
-          <motion.p variants={lineVariants} className="text-gray-300 mb-5 leading-relaxed text-justify">
+<motion.p variants={lineVariants} className="text-gray-300 mb-5 leading-relaxed text-left lg:text-justify">
   At <b className="text-white">Sveltoz</b>, our mission is to accelerate business transformation through{" "}
   <span className="text-[#22c55e]">intelligence, innovation, and integrity</span>.
 </motion.p>
-<motion.p variants={lineVariants} className="text-gray-300 mb-6 leading-relaxed text-justify">
+<motion.p variants={lineVariants} className="text-gray-300 mb-6 leading-relaxed text-left lg:text-justify">
   We combine the power of{" "}
   <b className="text-white">AI, Machine Learning, and Cloud Technologies</b>{" "}
   to deliver solutions that make enterprises more agile, efficient, and future-ready.
@@ -95,27 +95,27 @@ export default function Mission() {
   <ul className="space-y-4 text-gray-300 mb-6">
     <motion.li variants={lineVariants} className="flex gap-3 items-start">
       <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-      <span className="text-justify w-full block">
+      <span className="text-left lg:text-justify w-full block">
         <b className="text-white">Innovate Relentlessly:</b> Turning emerging technologies into business advantage.
       </span>
     </motion.li>
 
     <motion.li variants={lineVariants} className="flex gap-3 items-start">
       <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-      <span className="text-justify w-full block">
+      <span className="text-left lg:text-justify w-full block">
         <b className="text-white">Engineer Excellence:</b> Delivering high-quality solutions that exceed expectations.
       </span>
     </motion.li>
 
     <motion.li variants={lineVariants} className="flex gap-3 items-start">
       <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-      <span className="text-justify w-full block">
+      <span className="text-left lg:text-justify w-full block">
         <b className="text-white">Empower Growth:</b> Enabling businesses to scale and succeed.
       </span>
     </motion.li>
   </ul>
 
-  <motion.p variants={lineVariants} className="text-gray-400 leading-relaxed text-justify">
+  <motion.p variants={lineVariants} className="text-gray-400 leading-relaxed text-left lg:text-justify">
   Our mission is not just to implement solutions — but to co-create the future with our partners, one intelligent system at a time.
 </motion.p>
         </motion.div>

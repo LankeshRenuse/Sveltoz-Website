@@ -181,13 +181,60 @@ export default function Hero() {
       </div>
 
       {/* MAIN CONTENT LAYOUT CONTAINER */}
-      <div className="relative z-[5] w-full max-w-[1760px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 2xl:px-12 py-10 sm:py-12 md:py-14 lg:py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-7 sm:gap-8 md:gap-10 lg:gap-10 xl:gap-14 items-center justify-center lg:text-left lg:-translate-x-3 xl:-translate-x-4 2xl:-translate-x-6">
+      <div className="relative z-[5] w-full max-w-[1760px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8 xl:px-10 2xl:px-12 py-10 sm:py-12 md:py-14 lg:py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] gap-7 sm:gap-8 md:gap-10 lg:gap-10 xl:gap-14 items-center justify-center lg:text-left md:-translate-y-8 lg:translate-y-0 lg:-translate-x-3 xl:-translate-x-4 2xl:-translate-x-6">
         {/* LEFT CONTENT COLUMN */}
         <div className="flex flex-col justify-center min-w-0 min-h-0 md:min-h-[500px] mt-6 md:mt-8 lg:mt-12 lg:pl-6 xl:pl-10">
           <div className="flex items-center justify-center sm:justify-start gap-3 mb-4 sm:mb-5">
             <span className="  translate-x-1   text-green-400 uppercase tracking-[3px] text-sm font-semibold">
               SVELTOZ SOLUTIONS PVT. LTD.
             </span>
+          </div>
+          <div className="md:hidden w-full flex flex-col items-center justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slide.image}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.7}
+                onDragEnd={handleDragEnd}
+                whileTap={{ cursor: "grabbing" }}
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.98 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="relative flex w-full max-w-[320px] flex-col items-center justify-center"
+              >
+                <div className="absolute -inset-1 bg-green-500/25 blur-[45px] rounded-full" />
+
+                <div className="relative w-full max-w-[320px] overflow-hidden rounded-[20px] border border-white/10 backdrop-blur-xl bg-white/5 shadow-[0_20px_80px_rgba(0,0,0,0.6)]">
+                  <img
+                    src={src768(slide.image)}
+                    alt={slide.title}
+                    srcSet={webpSrcSet(slide.image)}
+                    sizes="92vw"
+                    loading={current === 0 ? "eager" : "lazy"}
+                    fetchPriority={current === 0 ? "high" : "auto"}
+                    decoding="async"
+                    className="h-[240px] w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="flex justify-center gap-3 mt-5 w-full">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrent(index)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    current === index
+                      ? "w-8 bg-green-400"
+                      : "w-2 bg-white/30 hover:bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
           <AnimatePresence mode="wait">
             <motion.div
@@ -196,6 +243,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.4 }}
+              className="mt-4 sm:mt-0"
             >
               {/* title */}
               <h1 className="leading-tight max-w-[900px] min-w-0 text-center sm:text-left">
@@ -226,7 +274,7 @@ export default function Hero() {
           </AnimatePresence>
 
           {/* BUTTONS */}
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-start text-left gap-3 sm:gap-4 mt-7 sm:mt-10">
+          <div className="order-5 md:order-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-start text-left gap-3 sm:gap-4 mt-7 sm:mt-10">
             <button
               onClick={() => scrollToSection("services")}
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-green-500 text-black hover:bg-green-600 transition-all duration-300  hover:shadow-[0_0_20px_rgba(16,185,129,0.8),0_0_50px_rgba(16,185,129,0.5)] hover:border-emerald-300"
@@ -245,7 +293,34 @@ export default function Hero() {
 
         
         {/* STATS icon */}
-<div className="mt-8 sm:mt-10 flex flex-wrap gap-6 xl:flex-nowrap xl:gap-4">
+          <div className="order-4 md:hidden mt-8 sm:mt-10 grid grid-cols-2 gap-2">
+            {stats.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 rounded-[10px] border border-[#22c55e]/25 bg-[#08110d]/80 px-3 py-2.5 shadow-[0_0_0_1px_rgba(34,197,94,0.04)]"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#22c55e]/30 bg-black/40">
+                    <Icon size={16} className="text-green-400 shrink-0" />
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="text-[13px] font-semibold leading-tight text-white whitespace-nowrap">
+                      {item.value}
+                    </h3>
+
+                    <p className="text-[10px] leading-tight text-white/60 whitespace-nowrap">
+                      {item.label}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="order-4 hidden md:flex justify-start items-center flex-wrap gap-4 md:gap-5 xl:flex-nowrap xl:gap-6 mt-8 sm:mt-10">
   {stats.map((item, index) => {
     const Icon = item.icon;
 
@@ -274,7 +349,7 @@ export default function Hero() {
 </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center lg:justify-self-center w-full min-w-0">
+        <div className="hidden md:flex flex-col items-center justify-center lg:justify-self-center w-full min-w-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.image}

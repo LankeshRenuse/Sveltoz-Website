@@ -48,7 +48,7 @@ export default function Vision() {
   <motion.li variants={lineVariants} className="flex gap-3 items-start">
     <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
     {/* Added w-full and block to ensure text-justify fills the available space */}
-    <span className="text-justify w-full block">
+    <span className="text-left lg:text-justify w-full block">
       To be a global leader in intelligent digital engineering, helping enterprises harness AI, Machine Learning, Cloud, and Automation.
     </span>
   </motion.li>
@@ -56,7 +56,7 @@ export default function Vision() {
   <motion.li variants={lineVariants} className="flex gap-3 items-start">
     <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
     {/* Added w-full and block to ensure text-justify fills the available space */}
-    <span className="text-justify w-full block">
+    <span className="text-left lg:text-justify w-full block">
       We envision a future where technology becomes a trusted partner in shaping smarter decisions and impactful innovation.
     </span>
   </motion.li>

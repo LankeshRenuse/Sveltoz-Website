@@ -46,7 +46,7 @@ export default function Culture() {
             </motion.h3>
 
   {/* Justified Paragraph */}
-  <motion.p variants={lineVariants} className="text-gray-300 mb-5 md:mb-6 leading-relaxed text-sm md:text-base lg:text-lg text-justify">
+  <motion.p variants={lineVariants} className="text-gray-300 mb-5 md:mb-6 leading-relaxed text-sm md:text-base lg:text-lg text-left lg:text-justify">
     At <b className="text-white">Sveltoz</b>, we believe that great technology begins with great people. 
     Our culture is built on <span className="text-[#22c55e]">curiosity, collaboration, and continuous learning</span> — 
     the forces that drive innovation every day.
@@ -62,7 +62,7 @@ export default function Culture() {
     ].map((item, idx) => (
       <motion.li key={idx} variants={lineVariants} className="flex gap-3 items-start">
         <span className="text-[#22c55e] mt-0.5 text-xl flex-shrink-0">▸</span>
-        <span className="text-justify w-full block">
+        <span className="text-left lg:text-justify w-full block">
           <b className="text-white">{item.title}</b> {item.desc}
         </span>
       </motion.li>
@@ -70,7 +70,7 @@ export default function Culture() {
   </ul>
 
   {/* Justified Bottom Paragraph */}
-  <motion.p variants={lineVariants} className="text-gray-400 mt-5 md:mt-6 text-xs md:text-sm leading-relaxed text-justify">
+  <motion.p variants={lineVariants} className="text-gray-400 mt-5 md:mt-6 text-xs md:text-sm leading-relaxed text-left lg:text-justify">
     Every Sveltoz project is more than a task — it’s a shared journey toward innovation.
   </motion.p>
 </motion.div>

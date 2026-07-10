@@ -299,7 +299,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="absolute top-4 right-4 z-10 p-2 text-[#22c55e] hover:text-white transition-colors"
+                className="absolute top-2 right-4 z-10 p-2 text-[#22c55e] hover:text-white transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>

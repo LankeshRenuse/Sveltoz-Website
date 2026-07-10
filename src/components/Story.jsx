@@ -102,28 +102,28 @@ export default function Story() {
              <motion.ul className="space-y-4 text-gray-300 leading-relaxed">
   <motion.li variants={lineVariants} className="flex gap-3 items-start">
     <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-    <span className="text-justify w-full block">
+    <span className="text-left lg:text-justify w-full block">
       Sveltoz was founded 17 years ago to bridge technology and real-world challenges.
     </span>
   </motion.li>
 
   <motion.li variants={lineVariants} className="flex gap-3 items-start">
     <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-    <span className="text-justify w-full block">
+    <span className="text-left lg:text-justify w-full block">
       From a small team, we evolved into a company delivering AI, and cloud solutions.
     </span>
   </motion.li>
 
   <motion.li variants={lineVariants} className="flex gap-3 items-start">
     <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-    <span className="text-justify w-full block">
+    <span className="text-left lg:text-justify w-full block">
       We built a strong reputation for engineering excellence and innovation.
     </span>
   </motion.li>
 
   <motion.li variants={lineVariants} className="flex gap-3 items-start">
     <span className="text-[#22c55e] text-xl mt-0.5 flex-shrink-0">▸</span>
-    <span className="text-justify w-full block">
+    <span className="text-left lg:text-justify w-full block">
       Every solution helps businesses move faster, think smarter, and scale efficiently.
     </span>
   </motion.li>
