@@ -28,7 +28,7 @@ export default function ClientLogoSlider() {
           <p className="text-[#22c55e] uppercase text-sm tracking-[0.3em] mb-3 font-semibold">
             Trusted By
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-white font-['Orbitron']">
+          <h2 className="text-3xl md:text-5xl font-bold text-white ">
             Our Esteemed Clients
           </h2>
         </motion.div>

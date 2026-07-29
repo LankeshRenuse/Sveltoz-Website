@@ -49,7 +49,7 @@ export default function Testimonial() {
           <p className="text-[#22c55e] uppercase text-sm tracking-[0.3em] mb-3 font-semibold">
             Testimonials
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold text-white font-['Orbitron']">
+          <h2 className="text-3xl md:text-5xl font-bold text-white ">
             What Our Clients Say
           </h2>
           <div className="h-1 w-24 bg-[#22c55e] mx-auto mt-6 rounded-full shadow-[0_0_15px_rgba(34,197,94,0.5)]" />

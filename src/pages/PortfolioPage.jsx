@@ -363,7 +363,7 @@ export default function PortfolioPage() {
     }
     return () => {
       document.body.style.overflow = "auto";
-    };
+    }
   }, [selectedProject]);
 
   // Filter logic
@@ -391,7 +391,7 @@ export default function PortfolioPage() {
             <p className="text-[#22c55e] uppercase text-xl tracking-widest mb-4 font-semibold">
               Portfolio
             </p>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 font-['Orbitron']">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 ">
               Our Success Stories
             </h1>
             <p className="max-w-3xl mx-auto text-gray-400 leading-relaxed text-lg">
@@ -524,35 +524,39 @@ export default function PortfolioPage() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl bg-[#0b0f14] border border-[#22c55e]/30 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(34,197,94,0.15)] z-10 flex flex-col md:flex-row"
+              // Added max-h-[90vh] and adjusted flex to ensure the modal never overflows the screen vertically
+              className="relative w-full max-h-[90vh] max-w-5xl bg-[#0b0f14] border border-[#22c55e]/30 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(34,197,94,0.15)] z-10 flex flex-col md:flex-row"
             >
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-20 p-2 bg-black/50 hover:bg-[#22c55e] text-gray-300 hover:text-black rounded-full transition-colors duration-300 backdrop-blur-md"
+                // Adjusted positioning and z-index for mobile overlap issues
+                className="absolute top-3 right-3 md:top-4 md:right-4 z-[60] p-2 bg-black/50 hover:bg-[#22c55e] text-gray-300 hover:text-black rounded-full transition-colors duration-300 backdrop-blur-md"
               >
                 <X size={24} />
               </button>
 
-              <div className="w-full md:w-3/5 min-h-[250px] md:min-h-0 bg-[#06090c] relative flex items-center justify-center p-4 md:p-8">
+              {/* Added fixed height for mobile and shrink-0 so it doesn't push the text container off screen */}
+              <div className="w-full md:w-3/5 h-[250px] md:h-auto md:min-h-[500px] shrink-0 bg-[#06090c] relative flex items-center justify-center p-4 md:p-8">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full h-full max-h-[40vh] md:max-h-[70vh] object-contain rounded-lg"
+                  className="w-full h-full max-h-[200px] md:max-h-[70vh] object-contain rounded-lg"
                   onError={(e) => {
                     e.target.src = "https://placehold.co/800x600/0b0f14/22c55e?text=Project+View"; 
                   }}
                 />
               </div>
 
-              <div className="w-full md:w-2/5 p-8 flex flex-col justify-start overflow-y-auto max-h-[80vh] custom-scrollbar">
+              {/* Added flex-1 and adjusted mobile padding to perfectly fit small screens like iPhone SE */}
+              <div className="w-full md:w-2/5 p-5 md:p-8 flex flex-col justify-start overflow-y-auto custom-scrollbar flex-1 pb-8">
                 <div className="mb-2 text-[#22c55e] font-semibold tracking-widest text-sm uppercase">
                   {selectedProject.category}
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 font-['Orbitron']">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 ">
                   {selectedProject.title}
                 </h2>
                 
-                <div className="w-16 h-1 bg-[#22c55e] mb-6 rounded-full" />
+                <div className="w-16 h-1 bg-[#22c55e] mb-6 rounded-full shrink-0" />
                 
                 <p className="text-gray-300 text-base leading-relaxed mb-6">
                   {selectedProject.description}
