@@ -12,7 +12,7 @@ export default function CareerPage() {
 
   const CAREER_API_URL =
   import.meta.env.VITE_CAREER_API_URL ||
-  "https://sveltoz.com/api/send-mail-career.php";
+  "https://www.sveltoz.com/api/send-mail-career.php";
 
 const formRef = useRef(null);
 const [loading, setLoading] = useState(false);

@@ -9,57 +9,57 @@ const slides = [
     title: "17+ YEARS OF PROVEN ENTERPRISE SOFTWARE DEVELOPMENT",
     subtitle:
       "Delivering scalable, secure, and high-performance software solutions that help businesses accelerate growth, optimize operations, and stay ahead in a rapidly evolving digital landscape.",
-    image: "/img/software.webp",
-    bg: "/img/software-bg.webp",
+    image: "/img/hero/software.webp",
+    bg: "/img/hero/software-bg.webp",
   },
   {
     title: "AI / ML SOLUTIONS",
     subtitle:
       "Transform data into intelligent business outcomes with AI-powered automation, predictive analytics, and machine learning solutions tailored to real-world enterprise challenges.",
-    image: "/img/AI-ML.webp",
-    bg: "/img/AI-bg.webp",
+    image: "/img/hero/AI-ML.webp",
+    bg: "/img/hero/AI-bg.webp",
   },
   {
     title: "DATA ENGINEERING & ANALYTICS",
     subtitle:
       "Build a strong data foundation with modern analytics platforms and scalable data pipelines that enable faster insights, better decisions, and measurable business impact.",
-    image: "/img/data.webp",
-    bg: "/img/data-bg.webp",
+    image: "/img/hero/data.webp",
+    bg: "/img/hero/data-bg.webp",
   },
   {
     title: "QUALITY ASSURANCE & TESTING",
     subtitle:
       "Ensure reliable, secure, and flawless digital experiences through comprehensive testing strategies that improve product quality and accelerate release cycles.",
-    image: "/img/QA.webp",
-    bg: "/img/QA-bg.webp",
+    image: "/img/hero/QA.webp",
+    bg: "/img/hero//QA-bg.webp",
   },
   {
     title: "SAP CONSULTING & IMPLEMENTATION",
     subtitle:
       "Streamline enterprise operations with end-to-end SAP consulting, implementation, and integration services designed to maximize efficiency and business performance.",
-    image: "/img/sap.webp",
-    bg: "/img/sap-bg.webp",
+    image: "/img/hero/sap.webp",
+    bg: "/img/hero/sap-bg.webp",
   },
   {
     title: "CLOUD & INFRASTRUCTURE SERVICES",
     subtitle:
       "Leverage secure and scalable cloud environments that improve agility, optimize costs, and provide the foundation for sustainable digital transformation.",
-    image: "/img/cloud.webp",
-    bg: "/img/cloud-bg.webp",
+    image: "/img/hero/cloud.webp",
+    bg: "/img/hero/cloud-bg.webp",
   },
   {
     title: "AUTOMATION & DIGITAL TRANSFORMATION",
     subtitle:
       "Modernize business processes through intelligent automation and digital transformation initiatives that drive productivity, innovation, and operational excellence.",
-    image: "/img/auto.webp",
-    bg: "/img/auto-bg.webp",
+    image: "/img/hero//auto.webp",
+    bg: "/img/hero/auto-bg.webp",
   },
   {
     title: "TECHNOLOGY CONSULTING & INNOVATION",
     subtitle:
       "Partner with experts to identify growth opportunities, adopt emerging technologies, and build future-ready strategies that create lasting competitive advantage.",
-    image: "/img/inno.webp",
-    bg: "/img/inno-bg.webp",
+    image: "/img/hero/inno.webp",
+    bg: "/img/hero/inno-bg.webp",
   },
 ];
 

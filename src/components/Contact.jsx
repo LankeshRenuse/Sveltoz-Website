@@ -6,7 +6,7 @@ import Swal from "sweetalert2";
 
 const CONTACT_API_URL =
   import.meta.env.VITE_CONTACT_API_URL ||
-  "https://sveltoz.com/api/send-mail.php";
+  "https://www.sveltoz.com/api/send-mail.php";
 
 export default function Contact() {
   const formRef = useRef();
@@ -299,7 +299,7 @@ if (phone) {
   variants={leftItemVariants}
 className="text-gray-300 mt-2 leading-relaxed text-left"
 >
-  Show Room Right, 83, Deodar, 2nd Floor, Lane 1
+   #83, Deodar, 2nd Floor, Lane 1
   <br />
   Behind Royal Enfield, Bhusari Colony, Kothrud
   <br />

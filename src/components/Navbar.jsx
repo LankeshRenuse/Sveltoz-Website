@@ -12,6 +12,7 @@ const navItems = [
   { name: "mission", type: "section" },
   { name: "culture", type: "section" },
   { name: "services", type: "section" },
+  { name: "portfolio", type: "page", path: "/portfolio" }, // Added Portfolio here
   { name: "careers", type: "page", path: "/careers" },
   { name: "contact", type: "section" },
 ];
@@ -25,6 +26,12 @@ export default function Navbar() {
   useEffect(() => {
     if (location.pathname === "/careers") {
       setActive("careers");
+      return;
+    }
+
+    // Added this check for the Portfolio page
+    if (location.pathname === "/portfolio") {
+      setActive("portfolio");
       return;
     }
 

@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 
 import CareerPage from "./pages/CareerPage";
+import PortfolioPage from "./pages/PortfolioPage";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -29,6 +30,8 @@ const Vision = lazy(() => import("./components/Vision"));
 const Mission = lazy(() => import("./components/Mission"));
 const Culture = lazy(() => import("./components/Culture"));
 const Services = lazy(() => import("./components/Services"));
+const ClientLogoSlider = lazy(() => import("./components/ClientLogoSlider"));
+const Testimonial = lazy(() => import("./components/Testimonial")); // <-- Added Testimonial Import
 const Contact = lazy(() => import("./components/Contact"));
 const Footer = lazy(() => import("./components/Footer"));
 const ParticleBackground = lazy(() => import("./components/ParticleBackground"));
@@ -229,6 +232,17 @@ function HomePage() {
           <Suspense fallback={null}>
             {showDeferredContent ? <Services /> : null}
           </Suspense>
+
+          {/* ClientLogoSlider Component */}
+          <Suspense fallback={null}>
+            {showDeferredContent ? <ClientLogoSlider /> : null}
+          </Suspense>
+
+          {/* Added Testimonial Component Here */}
+          <Suspense fallback={null}>
+            {showDeferredContent ? <Testimonial /> : null}
+          </Suspense>
+
           <Suspense fallback={null}>
             {showDeferredContent ? <Contact /> : null}
           </Suspense>
@@ -301,6 +315,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/careers" element={<CareerPage />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
       </Routes>
     </BrowserRouter>
   );
