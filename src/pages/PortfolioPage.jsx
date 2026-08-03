@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import BackgroundFX from "../components/BackgroundFX";
 import ParticleBackground from "../components/ParticleBackground";
@@ -13,7 +13,7 @@ import ParticleBackground from "../components/ParticleBackground";
 const categories = ["AI/ML", "Web", "Mobile", "Wordpress"];
 
 // ==========================================
-// 2. PROJECT DATA ARRAYS (Separated for clarity)
+// 2. PROJECT DATA ARRAYS
 // ==========================================
 
 const aiProjects = [
@@ -134,7 +134,12 @@ const mobileProjects = [
     id: 15,
     title: "PhoneGap Business Circle",
     category: "Mobile",
-    image: "/img/Protfolio_mobile/phonegap.webp",
+    images: [
+      "/img/Protfolio_mobile/phonegap1.webp", 
+      "/img/Protfolio_mobile/phonegap2.webp", 
+      "/img/Protfolio_mobile/phonegap3.webp", 
+      "/img/Protfolio_mobile/phonegap4.webp"
+    ],
     description: "This is an Android application built using PhoneGap technology for creating our own business circle and communicating between that circle. It is a social networking type application where the user can manage his profile, check his progress (steps) and the next steps he has to achieve, join different circles, and communicate with other members.",
     tags: ["Java", "PhoneGap", "HTML/CSS/JQuery", "WCF RESTful", "SQLServer 2008"],
     details: {
@@ -147,7 +152,12 @@ const mobileProjects = [
     id: 16,
     title: "iCare",
     category: "Mobile",
-    image: "/img/Protfolio_mobile/ICare.webp",
+    images: [
+      "/img/Protfolio_mobile/icare1.webp", 
+      "/img/Protfolio_mobile/icare2.webp", 
+      "/img/Protfolio_mobile/icare3.webp", 
+      "/img/Protfolio_mobile/icare4.webp"
+    ],
     description: "iCare – Safety first! Safety Always!! iCare is an android based application endowing safety features to silently follow your loved ones and help them in case of any exigency. Features include Call history, Last 5 calls, Precise Current location, and Auto Call. Alerts can be instantly received over email or SMS.",
     tags: ["Android", "Core Java", "SQLite"],
     details: {
@@ -157,9 +167,14 @@ const mobileProjects = [
   },
   {
     id: 17,
-    title: "Social Ecosystem",
+    title: "Android Apps",
     category: "Mobile",
-    image: "/img/Protfolio_mobile/SocialEcosystem.webp",
+    images: [
+      "/img/Protfolio_mobile/apps1.webp", 
+      "/img/Protfolio_mobile/apps2.webp", 
+      "/img/Protfolio_mobile/apps3.webp", 
+      "/img/Protfolio_mobile/apps4.webp"
+    ],
     description: "In this application, users join different ecosystems where they can create learning groups, share learnings, challenge others, and buzz all members. Users receive push notifications for group interactions, likes, comments, and invites.",
     tags: ["Java", "WCF RESTful", "MySQL", "SQLite"],
     details: {
@@ -202,17 +217,6 @@ const mobileProjects = [
     }
   },
   {
-    id: 21,
-    title: "SaleReceipts",
-    category: "Mobile",
-    image: "/img/Protfolio_mobile/SaleReceipts.webp",
-    description: "SaleReceipts app allows merchants to create and distribute receipts very quickly, reducing paper costs. It features two modules: Merchant (generate receipts, send reminders, track delivery/payment) and Customer (receive receipts, online payment, track order status).",
-    tags: ["Android"],
-    details: {
-      objectives: "Develop an easy, secure, and cost-saving digital receipt application for both merchants and customers."
-    }
-  },
-  {
     id: 22,
     title: "NEWSApp",
     category: "Mobile",
@@ -249,7 +253,7 @@ const mobileProjects = [
   },
   {
     id: 25,
-    title: "Grocery Shop (Customer)",
+    title: "Grocery Shop ",
     category: "Mobile",
     image: "/img/Protfolio_mobile/GroceryShopCustomer.webp",
     description: "Allows customers to browse products, apply category filters, manage a cart, and place orders for home delivery or store pickup. Includes features for order tracking, address management, and pre-dispatch cancellations.",
@@ -257,66 +261,6 @@ const mobileProjects = [
     details: {
       objectives: "Develop a seamless shopping experience for customers to buy online and compare prices with nearby shops.",
       challenges: "Accurately displaying and filtering all nearby grocery shops based on user location."
-    }
-  },
-  {
-    id: 26,
-    title: "Grocery Shop (Merchant)",
-    category: "Mobile",
-    image: "/img/Protfolio_mobile/GroceryShopMerchant.webp",
-    description: "Empowers merchants to register their shop, securely login via PIN, manage product listings/images, track incoming orders, update order status (accept/cancel/pack), and manage shop profiles.",
-    tags: ["Android"],
-    details: {
-      objectives: "Allow merchants to easily receive orders from customers and manage their digital storefront efficiently.",
-      challenges: "Displaying detailed product variations and ensuring order delivery management within strict timeframes."
-    }
-  },
-  {
-    id: 27,
-    title: "Marketing Strategy Tracker",
-    category: "Mobile",
-    image: "/img/Protfolio_mobile/MarketingStrategytracker.webp",
-    description: "Records high-quality incoming, outgoing, and missed calls for company operators. Syncs data to a cloud server where managers can review call durations, dates, comments, and listen to recordings. Provides deep analytics on marketing channel effectiveness.",
-    tags: ["Android", "Cloud Server"],
-    details: {
-      objectives: "Determine the ROI of various marketing channels by tracking call volumes and outcomes associated with specific tracking numbers."
-    }
-  },
-  {
-    id: 28,
-    title: "Enterprise solution for Product Sales",
-    category: "Mobile",
-    image: "/img/Protfolio_mobile/EnterpriseSolution.webp",
-    description: "An application for a salon where clients can confirm appointments, select services, view offer details, read news, and browse styling galleries.",
-    tags: ["Xamarin (C#)", "WCF Web Services", "SQLServer 2008R2"],
-    details: {
-      objectives: "Ease the booking and service selection process for salon clients.",
-      challenges: "Lack of Xamarin documentation at the time for Android/iOS. Difficulties in implementing push notifications and maintaining the state of an expandable list view with checkboxes during screen navigation.",
-      solution: "Leveraged native Android/iOS knowledge to find solutions, then converted them to Xamarin. Used the third-party Push Sharp library for notifications. Built a native Java proof-of-concept for the checkbox state issue using tags, then successfully implemented the logic in C#."
-    }
-  },
-  {
-    id: 29,
-    title: "Simply Consent",
-    category: "Mobile",
-    image: "/img/Protfolio_mobile/SimplyConsent.webp",
-    description: "Patients can check their dental treatment details provided through documents and videos, allowing them to understand their procedures fully. Includes functionality to contact doctors via video for further queries.",
-    tags: ["Xcode 6 (iOS)"],
-    details: {
-      objectives: "Make patients fully aware of the treatment procedures they will undergo during their dental care.",
-      challenges: "Implementing legally binding Digital Signatures and integrating seamless Video Recording.",
-      solution: "Developed custom modules using advanced native graphics and media functions within iOS."
-    }
-  },
-  {
-    id: 30,
-    title: "iWinRoulette",
-    category: "Mobile",
-    image: "/img/Protfolio_mobile/iWinRoulette.webp",
-    description: "An app that guides players on where to place bets and what amounts to wager based on statistical probability. Players enter the initial bet and winning numbers, and the app calculates the best 50-50 options (Red/Black, Even/Odd) to maximize winning chances.",
-    tags: ["Xcode 6 (Swift)"],
-    details: {
-      objectives: "Provide a statistical edge and practice environment for Roulette players using virtual or real money."
     }
   },
   {
@@ -348,15 +292,19 @@ const portfolioItems = [
 export default function PortfolioPage() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeCategory, setActiveCategory] = useState(categories[0]);
+  
+  // State for Image Slider
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   // Scroll to top on load
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, []);
 
-  // Prevent background scrolling when modal is open
+  // Prevent background scrolling when modal is open and reset slider index
   useEffect(() => {
     if (selectedProject) {
+      setCurrentImageIndex(0); // Reset to first image when a new project opens
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -456,31 +404,42 @@ export default function PortfolioPage() {
                       group-hover:shadow-[0_0_30px_rgba(34,197,94,0.2)]
                       group-hover:-translate-y-2
                     ">
-                      <div className="overflow-hidden rounded-2xl bg-[#0b0f14] aspect-[4/3] flex items-center justify-center relative">
-                        
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
-                        
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          onError={(e) => {
-                            e.target.src = "https://placehold.co/800x600/0b0f14/22c55e?text=Project+View"; 
-                          }}
-                        />
-                        
-                        <div className="absolute top-4 left-4 z-20">
-                          <span className="bg-black/60 backdrop-blur-md border border-white/10 text-[#22c55e] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                            {item.category}
-                          </span>
-                        </div>
-                        
-                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                          <span className="bg-[#22c55e] text-black font-bold py-2 px-6 rounded-full text-sm">
-                            View Details
-                          </span>
-                        </div>
-                      </div>
+                     <div className="overflow-hidden rounded-2xl bg-[#0b0f14] aspect-[4/3] flex items-center justify-center relative group/img">
+  
+  {/* AMBIENT GLOW LAYER: Increased blur, added saturation, and dynamic scale on hover */}
+  <img
+    src={item.image || (item.images && item.images[0])}
+    alt=""
+    className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-40 scale-150 saturate-200 pointer-events-none transition-transform duration-1000 group-hover:scale-[1.7]"
+  />
+
+  {/* OVERLAY: Smoother gradient to ensure text/buttons remain readable */}
+  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f14] via-black/20 to-transparent opacity-50 group-hover:opacity-80 transition-opacity duration-500 z-10" />
+  
+  {/* MAIN IMAGE: Added heavy drop-shadow for 3D depth, and smoother scale */}
+  <img
+    src={item.image || (item.images && item.images[0])}
+    alt={item.title}
+    className="w-[85%] h-[85%] object-contain relative z-10 transition-all duration-700 group-hover:scale-105 drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)]"
+    onError={(e) => {
+      e.target.src = "https://placehold.co/800x600/0b0f14/22c55e?text=Project+View"; 
+    }}
+  />
+  
+  {/* BADGES & BUTTONS */}
+  <div className="absolute top-4 left-4 z-20">
+    <span className="bg-black/60 backdrop-blur-md border border-white/10 text-[#22c55e] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
+      {item.category}
+    </span>
+  </div>
+  
+  <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+    <span className="bg-[#22c55e] hover:bg-[#1ea34d] text-black font-bold py-2.5 px-7 rounded-full text-sm shadow-[0_0_20px_rgba(34,197,94,0.4)] transition-colors">
+      View Details
+    </span>
+  </div>
+</div>
+                      
                     </div>
 
                     <div className="flex flex-col items-center w-full px-2 mt-1">
@@ -524,30 +483,86 @@ export default function PortfolioPage() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              // Added max-h-[90vh] and adjusted flex to ensure the modal never overflows the screen vertically
               className="relative w-full max-h-[90vh] max-w-5xl bg-[#0b0f14] border border-[#22c55e]/30 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(34,197,94,0.15)] z-10 flex flex-col md:flex-row"
             >
               <button
                 onClick={() => setSelectedProject(null)}
-                // Adjusted positioning and z-index for mobile overlap issues
                 className="absolute top-3 right-3 md:top-4 md:right-4 z-[60] p-2 bg-black/50 hover:bg-[#22c55e] text-gray-300 hover:text-black rounded-full transition-colors duration-300 backdrop-blur-md"
               >
                 <X size={24} />
               </button>
 
-              {/* Added fixed height for mobile and shrink-0 so it doesn't push the text container off screen */}
-              <div className="w-full md:w-3/5 h-[250px] md:h-auto md:min-h-[500px] shrink-0 bg-[#06090c] relative flex items-center justify-center p-4 md:p-8">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full h-full max-h-[200px] md:max-h-[70vh] object-contain rounded-lg"
-                  onError={(e) => {
-                    e.target.src = "https://placehold.co/800x600/0b0f14/22c55e?text=Project+View"; 
-                  }}
-                />
-              </div>
+             
+             {/* IMAGE SLIDER CONTAINER */}
+<div className="w-full md:w-3/5 h-[250px] md:h-auto md:min-h-[500px] shrink-0 bg-[#06090c] relative flex items-center justify-center p-6 md:p-12 overflow-hidden group/slider">
+  
+  {(() => {
+    const images = selectedProject.images || [selectedProject.image];
+    const nextImage = () => setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    const prevImage = () => setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
 
-              {/* Added flex-1 and adjusted mobile padding to perfectly fit small screens like iPhone SE */}
+    return (
+      <>
+        {/* MODAL AMBIENT GLOW BACKGROUND */}
+        <img
+          src={images[currentImageIndex]}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-30 scale-125 saturate-150 pointer-events-none transition-all duration-700"
+        />
+        <div className="absolute inset-0 bg-black/40 z-0" />
+
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={currentImageIndex}
+            // Made the animation slightly smoother (scaling instead of just sliding)
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.05 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            src={images[currentImageIndex]}
+            alt={`${selectedProject.title} View ${currentImageIndex + 1}`}
+            // REMOVED: border and border-white/5 classes to eliminate the unwanted outline
+            className="w-full h-full max-h-[200px] md:max-h-[70vh] object-contain rounded-xl relative z-10 drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)]"
+            
+          />
+        </AnimatePresence>
+
+        {/* Render Slider Controls only if there's more than 1 image */}
+        {images.length > 1 && (
+          <>
+            <button
+              onClick={(e) => { e.stopPropagation(); prevImage(); }}
+              className="absolute left-3 md:left-6 p-3 bg-black/60 hover:bg-[#22c55e] text-white hover:text-black rounded-full backdrop-blur-md opacity-0 group-hover/slider:opacity-100 transition-all duration-300 z-20 border border-white/10 hover:border-transparent"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            
+            <button
+              onClick={(e) => { e.stopPropagation(); nextImage(); }}
+              className="absolute right-3 md:right-6 p-3 bg-black/60 hover:bg-[#22c55e] text-white hover:text-black rounded-full backdrop-blur-md opacity-0 group-hover/slider:opacity-100 transition-all duration-300 z-20 border border-white/10 hover:border-transparent"
+            >
+              <ChevronRight size={24} />
+            </button>
+
+            {/* Dots */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+              {images.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    currentImageIndex === idx ? "bg-[#22c55e] w-6 shadow-[0_0_10px_rgba(34,197,94,0.8)]" : "bg-white/50 hover:bg-white w-2"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </>
+    );
+  })()}
+</div>
+
               <div className="w-full md:w-2/5 p-5 md:p-8 flex flex-col justify-start overflow-y-auto custom-scrollbar flex-1 pb-8">
                 <div className="mb-2 text-[#22c55e] font-semibold tracking-widest text-sm uppercase">
                   {selectedProject.category}
